@@ -87,6 +87,25 @@ test("detects project urls and ignores a normal chat", function () {
   assert.equal(lib.detectProjectUrl("not a url"), null);
 });
 
+test("strips the chatgpt project slug so the gizmo id is bare", function () {
+  assert.deepEqual(
+    plain(lib.detectProjectUrl("https://chatgpt.com/g/g-p-6789abcdef0123456789abcdef012345-my-project-name/project")),
+    { provider: "chatgpt", id: "g-p-6789abcdef0123456789abcdef012345" }
+  );
+  assert.deepEqual(
+    plain(lib.detectProjectUrl("https://chatgpt.com/g/g-p-6789abcdef0123456789abcdef012345-my-project-name/c/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee")),
+    { provider: "chatgpt", id: "g-p-6789abcdef0123456789abcdef012345" }
+  );
+  assert.deepEqual(
+    plain(lib.detectProjectUrl("https://chat.openai.com/g/g-p-ABCDEF0123456789ABCDEF0123456789-project/c/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee")),
+    { provider: "chatgpt", id: "g-p-ABCDEF0123456789ABCDEF0123456789" }
+  );
+  assert.deepEqual(
+    plain(lib.detectProjectUrl("https://chatgpt.com/g/g-p-fixture/project")),
+    { provider: "chatgpt", id: "g-p-fixture" }
+  );
+});
+
 test("stops paging when the cursor repeats and keeps partial results on error", async function () {
   let calls = 0;
   const ok = await lib.collectPages(async function (cursor) {

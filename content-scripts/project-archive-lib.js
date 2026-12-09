@@ -85,7 +85,9 @@
     const host = url.hostname.replace(/^www\./, "");
     const path = url.pathname || "/";
     if (host === "chatgpt.com" || host === "chat.openai.com") {
-      const m = path.match(/\/g\/(g-p-[A-Za-z0-9_-]+)/);
+      /* Project URLs look like /g/g-p-<32 hex>-<slug>[/project|/c/<id>].
+         Only the id belongs in /backend-api/gizmos/<id>/conversations. */
+      const m = path.match(/\/g\/(g-p-[0-9a-f]{32})(?![0-9a-z])/i) || path.match(/\/g\/(g-p-[A-Za-z0-9_-]+)/);
       if (!m) return null;
       return { provider: "chatgpt", id: m[1] };
     }
