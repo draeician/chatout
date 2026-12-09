@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.7.0.27] - 2026-12-08
+
+### Fixed
+- Archiving a ChatGPT project no longer fails with "Failed: project list HTTP 404". ChatOut now takes only the `g-p-` gizmo id (32 hex chars) from project URLs such as `/g/g-p-…-my-project-name/project`, instead of sending the trailing project slug to `/backend-api/gizmos/<id>/conversations`.
+
 ## [3.7.0.25] - 2026-11-20
 
 ### Changed
